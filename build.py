@@ -8,6 +8,7 @@ import datetime as dt
 import html
 import json
 import math
+import os
 import re
 import shutil
 import sys
@@ -310,6 +311,25 @@ def main():
            f'</title><link>{base}/</link><description>{xml_escape(site["description"])}</description>'
            f'<language>pl</language>{"".join(items)}</channel></rss>\n')
     (OUT / "feed.xml").write_text(rss, encoding="utf-8")
+
+    # ---------- opcjonalny prefiks ścieżki (podgląd na github.io/<repo>/ bez własnej domeny) ----------
+    bp = os.environ.get("BASE_PATH", "").rstrip("/")
+    if bp:
+        def fix(m):
+            return m.group(1) + '="' + bp + "/"
+        def fix_srcset(m):
+            return 'srcset="' + ", ".join(bp + x.strip() if x.strip().startswith("/") else x.strip()
+                                          for x in m.group(1).split(",")) + '"'
+        for f in OUT.rglob("*.html"):
+            s = f.read_text(encoding="utf-8")
+            s = re.sub(r'(href|src)="/(?!/)', fix, s)
+            s = re.sub(r'srcset="([^"]*)"', fix_srcset, s)
+            f.write_text(s, encoding="utf-8")
+        for f in [OUT / "css" / "theme.css", OUT / "site.webmanifest"]:
+            s = f.read_text(encoding="utf-8")
+            s = s.replace("url(/fonts/", f"url({bp}/fonts/").replace('"/img/', f'"{bp}/img/').replace('"start_url":"/"', f'"start_url":"{bp}/"')
+            f.write_text(s, encoding="utf-8")
+        print(f"BASE_PATH={bp} (linki wewnętrzne z prefiksem; canonical/sitemap nadal {base})")
 
     print(f"Gotowe: {len(posts)} wpisów, {len(pages)} stron, {len(sitemap)} adresów w sitemap -> {OUT}")
 
