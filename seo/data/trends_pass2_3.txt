@@ -1,0 +1,14 @@
+# Google Trends, PL, today 12-m, średnie tygodniowe (29.11.2026). Pass 2 (kotwica: oszustwo na olx)
+{'oszustwo na olx': 0.06, 'jak zastrzec pesel': 7.46, 'antywirus na telefon': 0.7, 'czy strona jest bezpieczna': 2.48, 'phishing co to': 0.98} max: {'oszustwo na olx': 1, 'jak zastrzec pesel': 100, ...}
+{'oszustwo na olx': 2.09, 'gdzie zgłosić oszustwo': 4.19, 'wyciek danych osobowych': 6.67, 'co to 2fa': 2.74, 'jak sprawdzić link': 10.43}
+{'oszustwo na olx': 4.67, 'jak działa vpn': 1.98, 'jaki vpn wybrać': 1.04, 'vpn na telefon': 0.48, 'spoofing numeru telefonu': 3.3}
+# Pass 3 (kotwica: oszustwo na vinted / wyciek danych osobowych)
+{'oszustwo na vinted': 2.26, 'vpn za granicą': 0.0, 'vpn do netflixa': 0.0, 'jak zabezpieczyć router': 0.0, 'zabezpieczenie sieci wifi': 0.0}
+{'oszustwo na vinted': 2.26, 'czy moje hasło wyciekło': 0.0, 'najlepszy menedżer haseł': 0.0, 'silne hasło przykłady': 0.0, 'fałszywy sklep internetowy': 0.0}
+{'oszustwo na vinted': 2.26, 'oszustwo na marketplace': 0.0, 'jak rozpoznać oszusta': 0.0, 'oszustwo na kryptowaluty': 0.0, 'oszustwo na facebooku': 0.0}
+{'oszustwo na vinted': 2.26, 'oszustwo przez whatsapp': 0.0, 'zhakowane konto instagram': 0.0, 'fałszywa strona banku': 0.0, 'kradzież danych osobowych': 0.28}
+{'oszustwo na vinted': 0.89, 'kradzież tożsamości policja': 0.0, 'jak odblokować pesel': 22.04, 'menedżer haseł google': 39.09, 'vpn na wakacje': 0.0}
+{'wyciek danych osobowych': 0.2, 'jak zastrzec pesel': 7.46, 'antywirus na telefon': 0.7, 'phishing co to': 0.98, 'oszustwo na policjanta': 0.11}
+# Pass 4 (kotwica: jak działa vpn)
+{'jak działa vpn': 2.28, 'darmowy vpn bezpieczny': 0.0, 'vpn na telewizor': 1.85, 'jak ukryć ip': 0.0, 'vpn w przeglądarce': 0.07}
+{'jak działa vpn': 2.19, 'ochrona przed hakerami': 1.85, 'vpn za granicą': 0.0, 'czy warto vpn': 0.2, 'vpn do gier': 0.09}
