@@ -1,0 +1,256 @@
+/* Zmienne motywu BleameX wygenerowane z layout/theme.liquid + config/settings_data.json
+   (odpowiednik bloku {% style %} renderowanego przez Shopify). */
+@font-face{font-family:"Open Sans";src:url(/fonts/open-sans.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap}
+
+        :root,
+        .color-background-1 {
+          --color-background: 255,255,255;
+          --gradient-background: #ffffff;
+        --color-foreground: 0,0,0;
+        --color-shadow: 18,18,18;
+        --color-button: 255,109,131;
+        --color-button-hover: 0,0,0;
+        --color-button-text: 255,255,255;
+        --color-secondary-button: 255,255,255;
+        --color-secondary-button-text: 18,18,18;
+        --color-link: 18,18,18;
+        --color-badge-foreground: 0,0,0;
+        --color-badge-background: 255,255,255;
+        --color-badge-border: 0,0,0;
+        --payment-terms-background-color: rgb(255 255 255);
+      }
+        .color-background-2 {
+          --color-background: 255,224,230;
+          --gradient-background: #ffe0e6;
+        --color-foreground: 0,0,0;
+        --color-shadow: 18,18,18;
+        --color-button: 255,109,131;
+        --color-button-hover: 0,0,0;
+        --color-button-text: 243,243,243;
+        --color-secondary-button: 255,224,230;
+        --color-secondary-button-text: 18,18,18;
+        --color-link: 18,18,18;
+        --color-badge-foreground: 0,0,0;
+        --color-badge-background: 255,224,230;
+        --color-badge-border: 0,0,0;
+        --payment-terms-background-color: rgb(255 224 230);
+      }
+        .color-inverse {
+          --color-background: 0,0,0;
+          --gradient-background: #000000;
+        --color-foreground: 255,255,255;
+        --color-shadow: 18,18,18;
+        --color-button: 255,255,255;
+        --color-button-hover: 0,0,0;
+        --color-button-text: 0,0,0;
+        --color-secondary-button: 0,0,0;
+        --color-secondary-button-text: 255,255,255;
+        --color-link: 255,255,255;
+        --color-badge-foreground: 255,255,255;
+        --color-badge-background: 0,0,0;
+        --color-badge-border: 255,255,255;
+        --payment-terms-background-color: rgb(0 0 0);
+      }
+        .color-accent-1 {
+          --color-background: 255,109,131;
+          --gradient-background: #ff6d83;
+        --color-foreground: 255,255,255;
+        --color-shadow: 18,18,18;
+        --color-button: 255,255,255;
+        --color-button-hover: 0,0,0;
+        --color-button-text: 18,18,18;
+        --color-secondary-button: 255,109,131;
+        --color-secondary-button-text: 255,255,255;
+        --color-link: 255,255,255;
+        --color-badge-foreground: 255,255,255;
+        --color-badge-background: 255,109,131;
+        --color-badge-border: 255,255,255;
+        --payment-terms-background-color: rgb(255 109 131);
+      }
+        .color-accent-2 {
+          --color-background: 255,109,131;
+          --gradient-background: radial-gradient(rgba(219, 149, 250, 1) 7%, rgba(183, 143, 255, 1) 94%);
+        --color-foreground: 255,255,255;
+        --color-shadow: 18,18,18;
+        --color-button: 255,109,131;
+        --color-button-hover: 0,0,0;
+        --color-button-text: 51,79,180;
+        --color-secondary-button: 255,109,131;
+        --color-secondary-button-text: 255,255,255;
+        --color-link: 255,255,255;
+        --color-badge-foreground: 255,255,255;
+        --color-badge-background: 255,109,131;
+        --color-badge-border: 255,255,255;
+        --payment-terms-background-color: rgb(255 109 131);
+      }
+        .color-scheme-9101598d-4fb3-4914-9f89-ef7b604a9ebf {
+          --color-background: 248,248,248;
+          --gradient-background: #f8f8f8;
+        --color-foreground: 18,18,18;
+        --color-shadow: 18,18,18;
+        --color-button: 255,109,131;
+        --color-button-hover: 0,0,0;
+        --color-button-text: 255,255,255;
+        --color-secondary-button: 248,248,248;
+        --color-secondary-button-text: 18,18,18;
+        --color-link: 18,18,18;
+        --color-badge-foreground: 18,18,18;
+        --color-badge-background: 248,248,248;
+        --color-badge-border: 18,18,18;
+        --payment-terms-background-color: rgb(248 248 248);
+      }
+        .color-scheme-3e6ef6ad-6c0e-4a4c-bc15-52e34923f35c {
+          --color-background: 255,255,255;
+          --gradient-background: #ffffff;
+        --color-foreground: 0,0,0;
+        --color-shadow: 18,18,18;
+        --color-button: 23,115,176;
+        --color-button-hover: 0,0,0;
+        --color-button-text: 255,255,255;
+        --color-secondary-button: 255,255,255;
+        --color-secondary-button-text: 18,18,18;
+        --color-link: 18,18,18;
+        --color-badge-foreground: 0,0,0;
+        --color-badge-background: 255,255,255;
+        --color-badge-border: 0,0,0;
+        --payment-terms-background-color: rgb(255 255 255);
+      }
+      body, .color-background-1, .color-background-2, .color-inverse, .color-accent-1, .color-accent-2, .color-scheme-9101598d-4fb3-4914-9f89-ef7b604a9ebf, .color-scheme-3e6ef6ad-6c0e-4a4c-bc15-52e34923f35c {
+        color: rgba(var(--color-foreground), 0.75);
+        background-color: rgb(var(--color-background));
+      }
+      :root {
+        --font-body-family: "Open Sans", sans-serif;
+        --font-body-style: normal;
+        --font-body-weight: 400;
+        --font-body-weight-bold: 700;
+        --font-heading-family: "Open Sans", sans-serif;
+        --font-heading-style: normal;
+        --font-heading-weight: 700;
+        --font-body-scale: 1.1;
+        --font-heading-scale: 1.1363636363636365;
+        --media-padding: 0px;
+        --media-border-opacity: 0.05;
+        --media-border-width: 1px;
+        --media-radius: 12px;
+        --media-shadow-opacity: 0.0;
+        --media-shadow-horizontal-offset: 0px;
+        --media-shadow-vertical-offset: 4px;
+        --media-shadow-blur-radius: 5px;
+        --media-shadow-visible: 0;
+        --page-width: 130rem;
+        --page-width-margin: 0rem;
+        --product-card-image-padding: 0.0rem;
+        --product-card-corner-radius: 0.6rem;
+        --product-card-text-alignment: left;
+        --product-card-border-width: 0.0rem;
+        --product-card-border-opacity: 0.1;
+        --product-card-shadow-opacity: 0.1;
+        --product-card-shadow-visible: 1;
+        --product-card-shadow-horizontal-offset: 0.0rem;
+        --product-card-shadow-vertical-offset: 0.4rem;
+        --product-card-shadow-blur-radius: 1.0rem;
+        --collection-card-image-padding: 0.0rem;
+        --collection-card-corner-radius: 1.2rem;
+        --collection-card-text-alignment: left;
+        --collection-card-border-width: 0.0rem;
+        --collection-card-border-opacity: 0.1;
+        --collection-card-shadow-opacity: 0.0;
+        --collection-card-shadow-visible: 0;
+        --collection-card-shadow-horizontal-offset: 0.0rem;
+        --collection-card-shadow-vertical-offset: 0.4rem;
+        --collection-card-shadow-blur-radius: 0.5rem;
+        --blog-card-image-padding: 0.0rem;
+        --blog-card-corner-radius: 0.0rem;
+        --blog-card-text-alignment: left;
+        --blog-card-border-width: 0.0rem;
+        --blog-card-border-opacity: 0.1;
+        --blog-card-shadow-opacity: 0.0;
+        --blog-card-shadow-visible: 0;
+        --blog-card-shadow-horizontal-offset: 0.0rem;
+        --blog-card-shadow-vertical-offset: 0.4rem;
+        --blog-card-shadow-blur-radius: 0.5rem;
+        --badge-corner-radius: 4.0rem;
+        --popup-border-width: 1px;
+        --popup-border-opacity: 0.1;
+        --popup-corner-radius: 0px;
+        --popup-shadow-opacity: 0.05;
+        --popup-shadow-horizontal-offset: 0px;
+        --popup-shadow-vertical-offset: 4px;
+        --popup-shadow-blur-radius: 5px;
+        --drawer-border-width: 1px;
+        --drawer-border-opacity: 0.1;
+        --drawer-shadow-opacity: 0.0;
+        --drawer-shadow-horizontal-offset: 0px;
+        --drawer-shadow-vertical-offset: 4px;
+        --drawer-shadow-blur-radius: 5px;
+        --spacing-sections-desktop: 0px;
+        --spacing-sections-mobile: 0px;
+        --grid-desktop-vertical-spacing: 12px;
+        --grid-desktop-horizontal-spacing: 12px;
+        --grid-mobile-vertical-spacing: 6px;
+        --grid-mobile-horizontal-spacing: 6px;
+        --text-boxes-border-opacity: 0.3;
+        --text-boxes-border-width: 0px;
+        --text-boxes-radius: 12px;
+        --text-boxes-shadow-opacity: 0.0;
+        --text-boxes-shadow-visible: 0;
+        --text-boxes-shadow-horizontal-offset: 0px;
+        --text-boxes-shadow-vertical-offset: 4px;
+        --text-boxes-shadow-blur-radius: 5px;
+        --buttons-radius: 2px;
+        --buttons-radius-outset: 3px;
+        --buttons-border-width: 1px;
+        --buttons-border-opacity: 1.0;
+        --buttons-shadow-opacity: 0.0;
+        --buttons-shadow-visible: 0;
+        --buttons-shadow-horizontal-offset: 0px;
+        --buttons-shadow-vertical-offset: 8px;
+        --buttons-shadow-blur-radius: 5px;
+        --buttons-border-offset: 0.3px;
+        --inputs-radius: 6px;
+        --inputs-border-width: 1px;
+        --inputs-border-opacity: 0.55;
+        --inputs-shadow-opacity: 0.0;
+        --inputs-shadow-horizontal-offset: 0px;
+        --inputs-margin-offset: 0px;
+        --inputs-shadow-vertical-offset: 4px;
+        --inputs-shadow-blur-radius: 5px;
+        --inputs-radius-outset: 7px;
+        --variant-pills-radius: 40px;
+        --variant-pills-border-width: 1px;
+        --variant-pills-border-opacity: 0.55;
+        --variant-pills-shadow-opacity: 0.0;
+        --variant-pills-shadow-horizontal-offset: 0px;
+        --variant-pills-shadow-vertical-offset: 4px;
+        --variant-pills-shadow-blur-radius: 5px;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+      html {
+        box-sizing: border-box;
+        font-size: calc(var(--font-body-scale) * 62.5%);
+        height: 100%;
+      }
+      body {
+        display: grid;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-columns: 100%;
+        min-height: 100%;
+        margin: 0;
+        font-size: 1.5rem;
+        letter-spacing: 0.06rem;
+        line-height: calc(1 + 0.8 / var(--font-body-scale));
+        font-family: var(--font-body-family);
+        font-style: var(--font-body-style);
+        font-weight: var(--font-body-weight);
+      }
+      @media screen and (min-width: 750px) {
+        body {
+          font-size: 1.6rem;
+        }
+      }
+    

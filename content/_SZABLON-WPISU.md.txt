@@ -1,0 +1,35 @@
+---
+title: "Tytuł wpisu widoczny na stronie (H1)"
+seo_title: "Krótszy tytuł do Google, ok. 50–60 znaków"
+slug: adres-wpisu-bez-polskich-znakow
+description: "Opis do Google, 140–160 znaków, z główną frazą, np. oszustwo na ..."
+excerpt: "Krótki wstęp pod tytułem i na kafelku (opcjonalnie)."
+date: 2026-12-01
+categories: [oszustwa, seniorzy]
+keywords: [fraza główna, fraza poboczna]
+cover_alt: "Grafika: opis okładki"
+cta: default
+faq:
+  - q: "Pytanie?"
+    a: "Odpowiedź."
+---
+Historia na początek (przykładowa – bez prawdziwych nazwisk).
+
+*To przykładowy scenariusz złożony z typowych elementów oszustwa.*
+
+## Jak działa to oszustwo
+
+Treść… Nagłówki ## tworzą automatycznie spis treści.
+
+<div class="alert" markdown="1">
+**Ważne:** wyróżniona ramka (class="alert alert--ok" – szara, spokojna).
+</div>
+
+## Co zrobić, jeśli…
+
+1. Krok pierwszy.
+2. Krok drugi.
+
+## Podsumowanie
+
+Ramka z linkiem partnerskim dodaje się sama na końcu wpisu.

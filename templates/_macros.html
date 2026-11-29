@@ -1,0 +1,70 @@
+{# Karta wpisu – odwzorowanie snippets/article-card.liquid (blog_card_style: standard, color_scheme: background-2) #}
+{% macro article_card(p, eager=false, show_excerpt=true) %}
+<div class="article-card-wrapper card-wrapper underline-links-hover">
+  <div class="card article-card card--standard card--media" style="--ratio-percent: 52.5%;">
+    <div class="card__inner color-background-2 gradient ratio" style="--ratio-percent: 52.5%;">
+      <div class="article-card__image-wrapper card__media">
+        <div class="article-card__image media media--hover-effect">
+          <img srcset="/img/covers/{{ p.slug }}-600.webp 600w, /img/covers/{{ p.slug }}.webp 1200w" src="/img/covers/{{ p.slug }}-600.webp" sizes="(min-width: 1300px) 600px, (min-width: 750px) calc((100vw - 130px) / 2), calc(100vw - 50px)" alt="{{ p.cover_alt or p.title }}" class="motion-reduce" {% if not eager %}loading="lazy" {% endif %}width="1200" height="630">
+        </div>
+      </div>
+      <div class="card__content">
+        <div class="card__badge bottom left"><span class="badge color-accent-1">{{ p.cat.name }}</span></div>
+      </div>
+    </div>
+    <div class="card__content">
+      <div class="card__information">
+        <h3 class="card__heading{% if show_excerpt %} h2{% endif %}"><a href="{{ p.url }}" class="full-unstyled-link">{{ p.title }}</a></h3>
+        <div class="article-card__info caption-with-letter-spacing h5">
+          <span class="circle-divider"><time datetime="{{ p.date.isoformat() }}">{{ p.date_pl }}</time></span>
+          <span>{{ p.reading }} min czytania</span>
+        </div>
+        {% if show_excerpt %}<p class="article-card__excerpt rte-width">{{ p.excerpt }}</p>{% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endmacro %}
+
+{# sections/breadcrumbs.liquid – uproszczone #}
+{% macro breadcrumbs(items) %}
+<nav class="breadcrumbs page-width" aria-label="Okruszki">
+  <ol>{% for n, u in items %}<li>{% if not loop.last %}<a href="{{ u }}" class="link">{{ n }}</a>{% else %}<span aria-current="page">{{ n }}</span>{% endif %}</li>{% endfor %}</ol>
+</nav>
+{% endmacro %}
+
+{# Ramka CTA z linkiem partnerskim – w stylu sekcji rich-text / color-background-2 #}
+{% macro cta(kind) %}
+<aside class="ts-cta color-background-2 gradient content-container" aria-labelledby="cta-h">
+  <img src="/img/ikona-porady-vpn.png" width="96" height="96" alt="" class="ts-cta__icon" loading="lazy">
+  <div>
+    <p class="caption-with-letter-spacing ts-cta__kicker">Dodatkowa warstwa ochrony</p>
+    <h2 id="cta-h" class="h2">{% if kind == 'wifi' %}Korzystasz z publicznego Wi‑Fi? Włącz VPN.{% else %}Czujność to podstawa. Dobra ochrona w sieci pomaga dodatkowo.{% endif %}</h2>
+    {% if kind == 'wifi' %}
+    <p>VPN szyfruje połączenie między Twoim urządzeniem a serwerem VPN, więc inne osoby w tej samej sieci (albo ktoś, kto postawił fałszywy hotspot) nie podejrzą Twojego ruchu. {{ aff.partner_name }} ma też funkcję Threat Protection, która może blokować znane złośliwe strony i reklamy.</p>
+    {% else %}
+    <p>Żaden program nie powstrzyma oszusta, który dzwoni albo pisze – tu decyduje Twoja ostrożność. Ale {{ aff.partner_name }} chroni w innych miejscach: szyfruje połączenie (np. w publicznym Wi‑Fi), a funkcja Threat Protection może blokować znane strony phishingowe i złośliwe pliki, zanim zdążysz w nie kliknąć.</p>
+    {% endif %}
+    <a class="button button--primary" href="{{ aff.href }}" rel="sponsored nofollow noopener" target="_blank">{{ aff.button_text }}</a>
+    <p class="ts-cta__disc"><strong>Ujawnienie:</strong> to link partnerski. Jeśli kupisz przez niego, Tarcza Sieci może otrzymać prowizję – Ty nie płacisz więcej. <a href="/ujawnienie-linkow-partnerskich/">Dowiedz się więcej</a>.</p>
+  </div>
+</aside>
+{% endmacro %}
+
+{# sections/featured-blog.liquid – siatka kart #}
+{% macro featured_blog(posts, title, scheme='background-1', view_all=true) %}
+<div class="color-{{ scheme }} gradient isolate">
+<div class="blog page-width section-featured-blog-padding">
+  <div class="title-wrapper-with-link title-wrapper--self-padded-tablet-down">
+    <h2 class="blog__title inline-richtext h1 scroll-trigger animate--slide-in">{{ title }}</h2>
+    {% if view_all %}<a href="/blog/" class="link underlined-link large-up-hide">Wszystkie wpisy</a>{% endif %}
+  </div>
+  <ul class="blog__posts articles-wrapper contains-card grid grid--peek grid--2-col-tablet grid--3-col-desktop" role="list">
+    {% for p in posts %}
+    <li class="blog__post grid__item article scroll-trigger animate--slide-in" data-cascade style="--animation-order: {{ loop.index }};">{{ article_card(p, eager=false, show_excerpt=true) }}</li>
+    {% endfor %}
+  </ul>
+  {% if view_all %}<div class="blog__view-all center small-hide medium-hide"><a href="/blog/" class="blog__button button">Zobacz wszystkie wpisy</a></div>{% endif %}
+</div>
+</div>
+{% endmacro %}

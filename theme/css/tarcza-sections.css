@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Style sekcji BleameX wyrenderowane z bloków {% style %} w plikach sections/*.liquid
+   (wartości z templates/index.json, sections/header-group.json, footer-group.json)
+   ========================================================================== */
+/* header.liquid (padding_top/bottom: 20, highlight) */
+.header-highlited-link{background:#ff6d83;padding:6px 22px;border-radius:3px}
+.header-highlited-link span{color:#fff;font-weight:bold}
+.header-highlited-link:hover span{color:#fff}
+header-drawer{justify-self:start;margin-left:-.9rem}
+@media screen and (min-width:990px){header-drawer{display:none}}
+.menu-drawer-container{display:flex}
+.list-menu{list-style:none;padding:0;margin:0}
+.list-menu--inline{display:inline-flex;flex-wrap:wrap}
+summary.list-menu__item{padding-right:2.7rem}
+.list-menu__item{display:flex;align-items:center;line-height:calc(1 + 0.3 / var(--font-body-scale))}
+.list-menu__item--link{text-decoration:none;padding-bottom:1rem;padding-top:1rem;line-height:calc(1 + 0.8 / var(--font-body-scale))}
+@media screen and (min-width:750px){.list-menu__item--link{padding-bottom:.5rem;padding-top:.5rem}}
+.header{padding:10px 3rem 10px 3rem}
+.section-header{position:sticky;margin-bottom:0}
+@media screen and (min-width:990px){.header{padding-top:20px;padding-bottom:20px}}
+.section-header.shopify-section-header-sticky{top:0;z-index:3}
+.section-header.shopify-section-header-hidden{transform:translateY(-100%);transition:transform .15s ease-out}
+.section-header.animate{transition:transform .15s ease-out}
+/* hero-image.liquid (padding 0, zaokrąglenia obrazka) */
+.section-hero-padding{padding-top:0;padding-bottom:0}
+.hero_image img{border-top-right-radius:12px;background:transparent!important;border-bottom-right-radius:12px}
+.hero_image .image-with-text__media{background:white!important;border:0!important}
+/* multicolumn.liquid (padding 36) */
+.section-multicolumn-1-padding,.section-multicolumn-2-padding{padding-top:27px;padding-bottom:27px}
+@media screen and (min-width:750px){.section-multicolumn-1-padding,.section-multicolumn-2-padding{padding-top:36px;padding-bottom:36px}}
+/* icon-blocks.liquid (padding 60/28) */
+.section-icon-blocks-padding{padding-top:45px;padding-bottom:21px}
+@media screen and (min-width:750px){.section-icon-blocks-padding{padding-top:60px;padding-bottom:28px}}
+.product-thik-leshes h3{font-size:40px;line-height:45px;letter-spacing:0;text-transform:inherit;margin-top:0;margin-bottom:15px}
+.circlebox img{max-width:100%!important;width:100%!important;object-fit:contain;height:100%}
+.product-thik-leshes_grid{display:flex;flex-wrap:wrap;justify-content:center;padding-top:40px}
+.product-thik-leshes_grid .leshes_grid_item{flex:0 0 16.666667%;max-width:16.666667%;padding-right:15px;padding-left:15px}
+.rowgap p{letter-spacing:0;color:rgba(var(--color-foreground),1);line-height:1.2}
+@media only screen and (max-width:767px){.product-thik-leshes_grid{max-width:540px;margin:auto;width:100%;padding-top:25px}.product-thik-leshes_grid .leshes_grid_item{flex:0 0 33.33%;max-width:33.33%;margin-bottom:15px}}
+/* ticker.liquid (Scrolling Banner) */
+.announcement-bar--inner-ticker{max-width:none;margin-left:auto;margin-right:auto;height:100%;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+@media only screen and (min-width:768px){.announcement-bar--inner-ticker{padding:16px 20px}}
+@media only screen and (max-width:767px){.announcement-bar--inner-ticker{padding:8px 20px}}
+.announcement-bar--inner-ticker.direction-left>div{animation:marquee-left var(--marquee-speed) linear infinite}
+.announcement-bar--inner-ticker>div{display:flex;align-items:center;flex-shrink:0;will-change:transform}
+.announcement-bar--inner-ticker:hover>div{animation-play-state:paused}
+.announcement-bar-ticker{display:inline-flex;align-items:center;padding:0 16px}
+.announcement-bar-ticker p{color:#212121;font-size:24px;letter-spacing:1.5px;text-transform:none;margin:0;padding:0}
+@media screen and (max-width:749px){.announcement-bar-ticker p{font-size:20px}}
+@keyframes marquee-left{0%{transform:translate(0)}to{transform:translate(-100%)}}
+/* featured-blog.liquid */
+.section-featured-blog-padding{padding-top:27px;padding-bottom:27px}
+@media screen and (min-width:750px){.section-featured-blog-padding{padding-top:36px;padding-bottom:36px}}
+/* rich-text.liquid (padding 80/76) */
+.section-rich-text-padding{padding-top:60px;padding-bottom:57px}
+@media screen and (min-width:750px){.section-rich-text-padding{padding-top:80px;padding-bottom:76px}}
+/* newsletter (padding 40/52) */
+.section-newsletter-padding{padding-top:30px;padding-bottom:39px}
+@media screen and (min-width:750px){.section-newsletter-padding{padding-top:40px;padding-bottom:52px}}
+/* main-blog.liquid (padding 36) */
+.section-main-blog-padding{padding-top:27px;padding-bottom:27px}
+@media screen and (min-width:750px){.section-main-blog-padding{padding-top:36px;padding-bottom:36px}}
+.section-main-page-padding{padding-top:27px;padding-bottom:27px}
+@media screen and (min-width:750px){.section-main-page-padding{padding-top:36px;padding-bottom:36px}}
+.section-collapsible-padding{padding-top:27px;padding-bottom:27px}
+/* footer.liquid (padding 36, bottom 10) */
+.footer{margin-top:0}
+.section-footer-padding{padding-top:27px;padding-bottom:27px}
+.section-footer-padding-bottom-footer{padding-top:8px;padding-bottom:8px}
+@media screen and (min-width:750px){.section-footer-padding{padding-top:36px;padding-bottom:36px}}

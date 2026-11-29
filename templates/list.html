@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_macros.html" import article_card, breadcrumbs %}
+{% block main %}
+{{ breadcrumbs(crumbs) }}
+{# sections/main-blog.liquid – layout: collage, show_image, show_date #}
+<div class="main-blog page-width section-main-blog-padding">
+  <h1 class="title--primary inline-richtext scroll-trigger animate--fade-in">{{ heading }}{% if page_no > 1 %} – strona {{ page_no }}{% endif %}</h1>
+  <div class="rte ts-intro"><p>{{ intro }}</p></div>
+  <ul class="ts-filters list-unstyled" role="list" aria-label="Kategorie">
+    <li><a href="/blog/" class="button {% if current_cat %}button--secondary{% else %}button--primary{% endif %}"{% if not current_cat %} aria-current="page"{% endif %}>Wszystkie</a></li>
+    {% for c in categories %}<li><a href="{{ c.url }}" class="button {% if current_cat and current_cat.slug == c.slug %}button--primary" aria-current="page"{% else %}button--secondary"{% endif %}>{{ c.name }}</a></li>{% endfor %}
+  </ul>
+  {% if posts %}
+  <div class="blog-articles blog-articles--collage">
+    {% for p in posts %}
+    <div class="blog-articles__article article scroll-trigger animate--slide-in" data-cascade style="--animation-order: {{ loop.index }};">{{ article_card(p, eager=loop.index <= 2, show_excerpt=true) }}</div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="rte">Wkrótce pojawią się tu nowe wpisy. Zajrzyj do <a href="/blog/">wszystkich poradników</a>.</p>
+  {% endif %}
+  {% if pages > 1 %}
+  <div class="pagination-wrapper">
+    <nav class="pagination" role="navigation" aria-label="Strony">
+      <ul class="pagination__list list-unstyled" role="list">
+        {% if page_no > 1 %}<li><a href="{{ base_url if page_no == 2 else base_url ~ 'strona/' ~ (page_no - 1) ~ '/' }}" class="pagination__item pagination__item--prev pagination__item-arrow link motion-reduce" rel="prev" aria-label="Poprzednia strona">{{ icon('caret') }}</a></li>{% endif %}
+        {% for n in range(1, pages + 1) %}<li><a href="{{ base_url if n == 1 else base_url ~ 'strona/' ~ n ~ '/' }}" class="pagination__item link{% if n == page_no %} pagination__item--current{% endif %}"{% if n == page_no %} aria-current="page"{% endif %}>{{ n }}</a></li>{% endfor %}
+        {% if page_no < pages %}<li><a href="{{ base_url }}strona/{{ page_no + 1 }}/" class="pagination__item pagination__item--next pagination__item-arrow link motion-reduce" rel="next" aria-label="Następna strona">{{ icon('caret') }}</a></li>{% endif %}
+      </ul>
+    </nav>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_macros.html" import breadcrumbs %}
+{% block main %}
+{{ breadcrumbs(crumbs) }}
+{# sections/main-page.liquid #}
+<div class="page-width page-width--narrow section-main-page-padding">
+  <h1 class="main-page-title page-title h0 scroll-trigger animate--fade-in">{{ page.title }}</h1>
+  {% if page.lead %}<p class="ts-lead">{{ page.lead }}</p>{% endif %}
+  <div class="rte scroll-trigger animate--slide-in">{{ page.html | safe }}</div>
+</div>
+{% endblock %}

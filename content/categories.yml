@@ -1,0 +1,26 @@
+# Kategorie bloga. slug = adres URL (/blog/kategoria/<slug>/)
+- slug: oszustwa
+  name: Oszustwa
+  title: "Oszustwa w internecie i przez telefon – jak działają"
+  description: "Najczęstsze oszustwa w internecie: oszustwo na BLIK, na „nowy numer dziecka”, na fałszywego konsultanta. Zobacz, jak działają i jak się bronić."
+  intro: "Schematy, którymi oszuści wyłudzają pieniądze: wiadomości od „znajomych”, telefony od „banku” i prośby o pilny przelew. Rozkładamy je na części, żebyś rozpoznał je w kilka sekund."
+- slug: phishing
+  name: Phishing
+  title: "Phishing – jak rozpoznać fałszywy SMS, e-mail i stronę"
+  description: "Jak rozpoznać phishing: fałszywy SMS z banku, o paczce, z urzędu skarbowego lub ZUS. Praktyczne sygnały ostrzegawcze i co zrobić po kliknięciu."
+  intro: "Fałszywe SMS-y, e-maile i strony łudząco podobne do prawdziwych. Pokazujemy, po czym poznać podróbkę i co zrobić, jeśli już kliknąłeś."
+- slug: seniorzy
+  name: Seniorzy
+  title: "Jak chronić seniora przed oszustwem – poradniki"
+  description: "Jak chronić seniora przed oszustwem: proste zasady, hasło rodzinne, rozmowa bez straszenia. Poradniki dla seniorów i ich bliskich."
+  intro: "Proste zasady dla seniorów i ich rodzin. Duże litery, konkretne kroki, zero technicznego żargonu."
+- slug: mlodzi
+  name: Młodzi
+  title: "Bezpieczny internet dla młodych – BLIK, social media, Wi‑Fi"
+  description: "Bezpieczny internet dla młodych: oszustwa na BLIK w komunikatorach, fałszywe paczki, publiczne Wi‑Fi. Krótko i konkretnie."
+  intro: "Komunikatory, zakupy online, paczkomaty i darmowe Wi‑Fi. Tu oszuści szukają najszybszych ofiar – nie daj się."
+- slug: porady-vpn
+  name: Porady i VPN
+  title: "Porady i VPN – jak bezpiecznie korzystać z internetu"
+  description: "Czy VPN jest bezpieczny i kiedy naprawdę pomaga? Bezpieczne Wi‑Fi w kawiarni, hasła, aktualizacje i ochrona urządzeń – praktyczne porady."
+  intro: "Jak działa VPN, kiedy go używać i czego nie zrobi za Ciebie. Do tego podstawy ochrony telefonu i komputera."

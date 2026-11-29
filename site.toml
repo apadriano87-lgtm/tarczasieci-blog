@@ -1,0 +1,27 @@
+# ============================================================
+#  Tarcza Sieci – konfiguracja strony (jedyne miejsce do edycji)
+# ============================================================
+
+[site]
+name = "Tarcza Sieci"
+slogan = "Bezpieczny internet dla każdego"
+url = "https://tarczasieci.pl"          # bez ukośnika na końcu
+language = "pl"
+locale = "pl_PL"
+description = "Tarcza Sieci – prawdziwe schematy oszustw w internecie wyjaśnione prostym językiem. Jak rozpoznać phishing, oszustwo na BLIK, fałszywy SMS z banku i jak chronić seniora przed oszustwem."
+owner = "Adrian Płaziński"
+contact_email = "kontakt@tarczasieci.pl"  # ustaw skrzynkę w panelu home.pl
+founded = "2026"
+
+[social]
+tiktok = "https://www.tiktok.com/@tarczasieci"
+x = "https://x.com/TarczaSieci"
+youtube = "https://www.youtube.com/@tarczasieci"
+x_handle = "@TarczaSieci"
+
+[affiliate]
+# >>> WKLEJ TU LINK PARTNERSKI NordVPN, gdy go dostaniesz, i uruchom build <<<
+# Dopóki zostaje "AFFILIATE_URL", przyciski prowadzą do strony /ujawnienie-linkow-partnerskich/.
+url = "AFFILIATE_URL"
+partner_name = "NordVPN"
+button_text = "Sprawdź ofertę NordVPN"

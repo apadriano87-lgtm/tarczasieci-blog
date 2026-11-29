@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "_macros.html" import featured_blog %}
+{% block main %}
+{# sections/main-404.liquid #}
+<div class="template-404 page-width page-margin center">
+  <p class="caption-with-letter-spacing">404</p>
+  <h1 class="h0">Ups, tej strony nie ma</h1>
+  <div class="rte"><p>Adres mógł się zmienić albo zawierać literówkę. <strong>Jeśli trafiłeś tu z linku w SMS-ie lub e-mailu – uważaj</strong>, to częsty trik oszustów.</p></div>
+  <a href="/" class="button button--primary">Wróć na stronę główną</a>
+</div>
+{{ featured_blog(posts, 'Najnowsze wpisy', view_all=true) }}
+{% endblock %}
