@@ -95,3 +95,9 @@ Rekordy dla domeny w panelu home.pl (Domeny → tarczasieci.pl → Strefa DNS):
 
 Usuń stare rekordy A/AAAA/CNAME dla `@` i `www` (np. parking home.pl). Gdy DNS zacznie działać
 (zwykle do kilku godzin), w GitHub → Settings → Pages zaznacz **Enforce HTTPS**.
+
+### Podgląd bez domeny
+
+Jeśli w repozytorium (Settings → Secrets and variables → Actions → Variables) ustawisz zmienną
+`BASE_PATH=/tarczasieci-blog` i usuniesz własną domenę w Settings → Pages, strona zadziała pod
+`https://apadriano87-lgtm.github.io/tarczasieci-blog/`. Dla tarczasieci.pl zmienna `BASE_PATH` ma nie istnieć (lub być pusta).
