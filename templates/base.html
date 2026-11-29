@@ -29,6 +29,7 @@
 <meta name="twitter:image" content="{{ og_image }}">
 <link rel="preload" as="font" href="/fonts/open-sans.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/theme.css?v={{ asset_ver }}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -130,7 +131,7 @@
     {% if is_home %}<h1 class="header__heading">{% endif %}
       <a href="/" class="header__heading-link link link--text focus-inset">
         <div class="header__heading-logo-wrapper">
-          <img src="/img/logo-tarczasieci.png" alt="{{ site.name }} – {{ site.slogan }}" width="168" height="44" class="header__heading-logo motion-reduce">
+          <img src="/img/logo-tarczasieci.svg" alt="{{ site.name }} – {{ site.slogan }}" width="200" height="41" class="header__heading-logo motion-reduce">
         </div>
       </a>
     {% if is_home %}</h1>{% endif %}
@@ -175,7 +176,7 @@
         </div>
       </div>
       <div class="footer-block grid__item scroll-trigger animate--slide-in" data-cascade>
-        <h2 class="footer-block__heading inline-richtext">{{ site.name }}</h2>
+        <h2 class="footer-block__heading inline-richtext ts-footer-logo"><img src="/img/logo-tarczasieci-white.svg" alt="{{ site.name }}" width="190" height="39" loading="lazy"></h2>
         <div class="footer-block__details-content rte">
           <p>{{ site.slogan }}. Tłumaczymy oszustwa w internecie prostym językiem – dla młodych, dorosłych i seniorów.</p>
           <p><strong><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></strong></p>

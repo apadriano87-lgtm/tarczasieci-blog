@@ -1,4 +1,4 @@
-"""Grafiki w palecie szablonu BleameX (róż #ff6d83, tło #ffe0e6, czarny tekst, Open Sans).
+"""Grafiki (logo A: różowa tarcza z checkiem) w palecie szablonu BleameX (róż #ff6d83, tło #ffe0e6, czarny tekst, Open Sans).
 Okładki wpisów 1200x630 (+ Open Graph) i okrągłe ikony kategorii."""
 import math
 import random
@@ -47,14 +47,31 @@ def draw_lock(d, cx, cy, s, color, hole):
     d.rectangle([cx - s * 0.025, by + bh * 0.45, cx + s * 0.025, by + bh * 0.78], fill=hole)
 
 
+MARK = Path(__file__).with_name("brand") / "mark-A-1024.png"  # logo A (tarcza z checkiem)
+_MARK_CACHE = {}
+
+
+def _mark(px):
+    if px not in _MARK_CACHE:
+        _MARK_CACHE[px] = Image.open(MARK).convert("RGBA").resize((px, px), Image.LANCZOS)
+    return _MARK_CACHE[px]
+
+
 def draw_shield(img, cx, cy, s):
+    """Logo A: tarcza o szerokości 2*s, wyśrodkowana w (cx, cy)."""
     glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
     ImageDraw.Draw(glow).polygon(shield_points(cx, cy + 12, s * 1.02), fill=_hex(PINK, 90))
     img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(30)))
-    d = ImageDraw.Draw(img)
-    d.polygon(shield_points(cx, cy, s), fill=_hex(PINK))
-    d.polygon(shield_points(cx, cy, s * 0.8), outline=_hex(WHITE, 160), width=max(2, int(s * 0.025)))
-    draw_lock(d, cx, cy, s, _hex(WHITE), _hex(PINK))
+    px = int(round(2 * s * 512 / 312))
+    img.alpha_composite(_mark(px), (int(cx - px / 2), int(cy + 0.1 * s - px * 261 / 512)))
+
+
+def draw_check(d, cx, cy, s, color):
+    w = max(2, int(s * 0.2))
+    pts = [(cx - s * 0.5, cy + s * 0.02), (cx - s * 0.14, cy + s * 0.38), (cx + s * 0.52, cy - s * 0.36)]
+    d.line(pts, fill=color, width=w, joint="curve")
+    for x, y in (pts[0], pts[2]):
+        d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=color)
 
 
 def _wrap(draw, text, font, max_w):
@@ -83,7 +100,7 @@ def make_cover(title, label, out_base, accent=None, kind="post"):
         x, y = rnd.randrange(640, W), rnd.randrange(0, H)
         d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=_hex(PINK, 120))
     d.rounded_rectangle([W - 470, 70, W - 70, H - 70], radius=200, fill=_hex(WHITE, 200))
-    draw_shield(img, W - 270, 300, 150)
+    draw_shield(img, W - 270, 290, 135)
     d = ImageDraw.Draw(img)
     lab = (label or "").upper()
     lf = _font(28, "Bold")
@@ -136,9 +153,9 @@ def make_icon(kind, out_png, size=400):
         for i in range(3):
             x = S * (.36 + i * .14)
             d.ellipse([x - S * .035, S * .41, x + S * .035, S * .48], fill=_hex(PINK))
-    else:  # tarcza z kłódką
-        d.polygon(shield_points(c, S * .52, S * .27), fill=w)
-        draw_lock(d, c, S * .52, S * .27, _hex(PINK), w)
+    else:  # tarcza z checkiem (logo A)
+        m = Image.open(MARK.with_name("mark-A-white-1024.png")).convert("RGBA").resize((int(S * .74),) * 2, Image.LANCZOS)
+        img.alpha_composite(m, (int(c - S * .37), int(c - S * .37 * 261 / 256)))
     img.resize((size, size), Image.LANCZOS).save(out_png)
 
 
@@ -192,7 +209,7 @@ def make_hero(out_base, w=1300, h=1066):
         x, y = rnd.randrange(0, w), rnd.randrange(0, h)
         d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=_hex(PINK, 130))
     d.ellipse([w / 2 - 420, h / 2 - 420, w / 2 + 420, h / 2 + 420], fill=_hex(WHITE, 230))
-    draw_shield(img, w / 2, h / 2 + 10, 290)
+    draw_shield(img, w / 2, h / 2 + 10, 250)
     d = ImageDraw.Draw(img)
     for (x, y, t) in [(160, 210, "BLIK"), (930, 180, "SMS"), (120, 820, "Wi-Fi"), (960, 860, "PESEL")]:
         f = _font(44, "Bold")
