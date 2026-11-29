@@ -76,3 +76,7 @@ html.ts-big{font-size:calc(var(--font-body-scale) * 72%)}
 @media screen and (min-width:990px){.article-template__hero-container{max-width:110rem;margin:2rem auto 0;padding:0 5rem}.article-template__hero-adapt img{border-radius:12px}}
 
 .ts-footer-logo img{display:block;width:190px;height:auto}
+.ts-follow{width:100%}
+.ts-follow .newsletter__wrapper{margin:0 auto;text-align:center}
+.ts-follow .newsletter__subheading{max-width:60rem;margin:1rem auto 0}
+.ts-follow{border-bottom:1px solid rgba(255,255,255,.3)}
