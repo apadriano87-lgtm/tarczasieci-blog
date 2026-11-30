@@ -126,6 +126,8 @@ def _network(img, rnd, x0, x1, n=34, col=TURQ):
 def make_cover(title, label, out_base, accent=None, kind="post", icon=None):
     """Okładka 1200x630 (i Open Graph) w palecie v2: granatowe tło, turkusowa tarcza, biały tytuł."""
     out_base = Path(out_base)
+    title = title.replace("\u2011", "-").replace("\u00a0", " ")  # font okładek nie ma twardego łącznika
+    label = (label or "").replace("\u2011", "-")
     rnd = random.Random(title)
     img = _vgrad(W, H, NAVY2, NAVY)
     _network(img, rnd, 760, W + 40)

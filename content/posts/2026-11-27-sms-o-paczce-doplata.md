@@ -7,7 +7,7 @@ excerpt: "„Twoja paczka została wstrzymana, dopłać 1,99 zł” – ten SMS 
 date: 2026-11-27
 categories: [phishing, mlodzi]
 keywords: [jak rozpoznać phishing, SMS o paczce oszustwo, dopłata do paczki SMS, fałszywy SMS kurier, phishing paczka, fałszywy kod QR]
-cover_alt: "Grafika: tarcza z kłódką i napis SMS o paczce i dopłacie"
+cover_alt: "Grafika: granatowa tarcza z turkusowym znakiem i napis SMS o paczce i dopłacie"
 faq:
   - q: "Czy firmy kurierskie wysyłają SMS-y z prośbą o dopłatę?"
     a: "Firmy kurierskie wysyłają SMS-y z informacją o przesyłce, ale zanim cokolwiek zapłacisz, sprawdź paczkę w oficjalnej aplikacji przewoźnika lub w sklepie, w którym robiłeś zakupy. Nie płać przez link z SMS-a."

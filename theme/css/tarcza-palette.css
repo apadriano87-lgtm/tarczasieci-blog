@@ -55,3 +55,26 @@ body,.color-background-1,.color-background-2,.color-scheme-9101598d-4fb3-4914-9f
 .ts-rules .circlebox{border-color:rgb(var(--ts-turq))}
 .ts-cta a:not(.button),.ts-note a,.rte a:not(.button){color:rgb(var(--color-link))}
 .footer .rte a,.footer .copyright__content a{color:inherit}
+/* ---- QA 30.11: czytelność (seniorzy), dotyk, mobile ---- */
+.caption-with-letter-spacing{font-size:1.3rem;letter-spacing:.08rem}
+.badge,.card__badge .badge{font-size:1.3rem}
+.ts-post-tags .badge{font-size:1.3rem;padding:.5rem 1.3rem}
+.ts-note,.caption.ts-note{font-size:1.45rem!important;line-height:1.6}
+.ts-byline a{display:inline-block;padding:.35rem 0;color:rgb(var(--ts-teal));text-decoration:underline;text-underline-offset:.2em}
+.copyright__content{font-size:1.3rem;line-height:2}
+.copyright__content a{display:inline-block;padding:.2rem 0}
+.announcement-bar__message,.announcement-bar__message span{font-size:1.3rem}
+.ts-share a{display:inline-flex;align-items:center;gap:.4rem;min-height:4.4rem}
+@media screen and (max-width:749px){
+  /* najnowsze wpisy: jedna kolumna zamiast ściśniętych 2 kolumn z łamanymi słowami */
+  .blog__posts.grid{flex-wrap:wrap}
+  .blog__posts.grid .grid__item{width:100%!important;max-width:100%!important;min-width:0}
+  /* kategorie: mniejsze ikony, krótsza strona */
+  .ts-cats .multicolumn-card__image-wrapper--half-width{width:96px}
+  /* 3 zasady: ikona obok tekstu, czytelny tekst */
+  .ts-rules{flex-direction:column;align-items:stretch;gap:1.6rem}
+  .ts-rules .leshes_grid_item{flex:1 1 auto!important;max-width:100%!important;display:flex;align-items:center;gap:1.4rem;text-align:left;padding:0 1rem}
+  .ts-rules .circlebox{flex:0 0 64px;max-width:64px;margin:0}
+  .ts-rule{font-size:1.6rem!important}
+}
+.article-card__title,.card__heading{overflow-wrap:normal;word-break:normal;hyphens:manual}

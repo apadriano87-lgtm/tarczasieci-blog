@@ -7,7 +7,7 @@ excerpt: "SMS o zwrocie podatku albo zaległości w ZUS wygląda poważnie i bud
 date: 2026-11-26
 categories: [phishing, seniorzy]
 keywords: [fałszywy SMS z banku, fałszywy SMS urząd skarbowy, zwrot podatku SMS oszustwo, fałszywy e-mail ZUS, jak rozpoznać phishing, phishing gov.pl]
-cover_alt: "Grafika: tarcza z kłódką i napis Fałszywy SMS z urzędu skarbowego, ZUS lub banku"
+cover_alt: "Grafika: granatowa tarcza z turkusowym znakiem i napis Fałszywy SMS z urzędu skarbowego, ZUS lub banku"
 faq:
   - q: "Czy urząd skarbowy wysyła SMS-y z linkiem do zwrotu podatku?"
     a: "Nie daj się złapać na taki SMS. Zwrot podatku sprawdzisz samodzielnie w e-Urzędzie Skarbowym, wpisując adres podatki.gov.pl ręcznie w przeglądarce. Prawdziwy urząd nie poprosi Cię przez link o dane karty płatniczej ani o logowanie do banku."

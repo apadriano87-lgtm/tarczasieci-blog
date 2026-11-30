@@ -7,7 +7,7 @@ excerpt: "„Cześć mamo, zepsuł mi się telefon, to mój nowy numer. Możesz 
 date: 2026-11-25
 categories: [seniorzy, oszustwa]
 keywords: [oszustwo na nowy numer, mamo to mój nowy numer, oszustwo na dziecko WhatsApp, jak chronić seniora przed oszustwem, oszustwo na wnuczka SMS]
-cover_alt: "Grafika: tarcza z kłódką i napis Mamo, to mój nowy numer"
+cover_alt: "Grafika: granatowa tarcza z turkusowym znakiem i napis Mamo, to mój nowy numer"
 faq:
   - q: "Co zrobić, gdy dostanę SMS „mamo, to mój nowy numer”?"
     a: "Nie odpisuj na nowy numer i nie wykonuj żadnego przelewu. Zadzwoń do dziecka na stary, zapisany numer albo skontaktuj się z kimś, kto jest z nim blisko. Jeśli to oszustwo, zablokuj numer i prześlij SMS na bezpłatny numer 8080 (CERT Polska)."

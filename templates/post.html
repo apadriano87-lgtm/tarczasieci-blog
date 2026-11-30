@@ -14,7 +14,8 @@
     <h1 class="article-template__title">{{ post.title }}</h1>
     <span class="circle-divider caption-with-letter-spacing"><time datetime="{{ post.date.isoformat() }}">{{ post.date_pl }}</time></span>
     {% if post.updated != post.date %}<span class="circle-divider caption-with-letter-spacing">aktualizacja: <time datetime="{{ post.updated.isoformat() }}">{{ post.updated_pl }}</time></span>{% endif %}
-    <span class="caption-with-letter-spacing">{{ post.reading }} min czytania</span>
+    <span class="circle-divider caption-with-letter-spacing">{{ post.reading }} min czytania</span>
+    <span class="caption-with-letter-spacing ts-byline">Autor: <a href="/o-nas/">Redakcja Tarczy Sieci</a></span>
     <p class="ts-lead">{{ post.excerpt }}</p>
   </header>
   <div class="article-template__social-sharing page-width page-width--narrow scroll-trigger animate--slide-in">

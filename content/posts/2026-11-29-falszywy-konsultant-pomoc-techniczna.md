@@ -2,12 +2,12 @@
 title: "Fałszywy konsultant banku i „pomoc techniczna” – oszustwo na zdalny pulpit"
 seo_title: "Fałszywy konsultant banku i oszustwo na AnyDesk"
 slug: falszywy-konsultant-banku-pomoc-techniczna
-description: "Telefon z „działu bezpieczeństwa banku”, komunikat o wirusie i prośba o instalację AnyDesk lub przelew na „bezpieczne konto”. Jak działa oszustwo na fałszywego konsultanta i jak się bronić."
+description: "Telefon z „działu bezpieczeństwa banku”, prośba o instalację AnyDesk albo przelew na „bezpieczne konto”. Jak działa oszustwo na fałszywego konsultanta i jak się bronić."
 excerpt: "Dzwoni „bank”: ktoś próbuje wyprowadzić Twoje pieniądze, trzeba je szybko przenieść na bezpieczne konto. Albo na ekranie wyskakuje alarm o wirusie i numer „pomocy technicznej”. Oba scenariusze kończą się tak samo."
 date: 2026-11-29
 categories: [oszustwa, seniorzy]
 keywords: [fałszywy konsultant banku, oszustwo na pracownika banku, bezpieczne konto oszustwo, AnyDesk oszustwo, fałszywa pomoc techniczna, spoofing numeru telefonu]
-cover_alt: "Grafika: tarcza z kłódką i napis Fałszywy konsultant banku i pomoc techniczna"
+cover_alt: "Grafika: granatowa tarcza z turkusowym znakiem i napis Fałszywy konsultant banku i pomoc techniczna"
 faq:
   - q: "Czy bank może zadzwonić z prośbą o przelew na „bezpieczne konto”?"
     a: "Nie. Nie istnieje coś takiego jak „bezpieczne konto”, na które bank każe przelać Twoje pieniądze. Taka prośba to zawsze oszustwo – rozłącz się i zadzwoń do banku na numer z karty lub z aplikacji."
@@ -22,7 +22,7 @@ Telefon pani Barbary dzwoni w środę po południu. Na ekranie wyświetla się n
 
 Pani Barbara jest przerażona – oczywiście, że nie. „Konsultant” jest uprzejmy, spokojny i zna jej imię. Mówi, że trzeba szybko „zabezpieczyć środki”. Prosi, żeby zainstalowała aplikację „do weryfikacji” – AnyDesk – i podała wyświetlony numer. Potem przekaże ją do „kolegi z policji”, który poprowadzi ją dalej. Pieniądze trzeba przelać na „konto techniczne”, zanim przejmą je przestępcy.
 
-Pani Barbara pyta, czy może oddzwonić. „Oczywiście, ale wtedy blokada się nie zdąży założyć” – słyszy. To ją zatrzymuje. Rozłącza się, bierze kartę do ręki i sama wybiera numer z jej odwrotu. W banku nikt o żadnej próbie kredytu nie słyszał.
+Pani Barbara pyta, czy może oddzwonić. „Oczywiście, ale wtedy blokada się nie zdąży założyć” – słyszy. To ją zatrzymuje. Rozłącza się, bierze kartę do ręki i sama wybiera numer z odwrotu karty. W banku nikt o żadnej próbie kredytu nie słyszał.
 
 *To przykładowy scenariusz złożony z typowych elementów oszustwa „na pracownika banku”, przed którym ostrzegają banki, policja i CERT Polska.*
 

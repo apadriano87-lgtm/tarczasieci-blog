@@ -7,7 +7,7 @@ excerpt: "Kawa, laptop i darmowe Wi‑Fi – wygodne, ale nie zawsze bezpieczne.
 date: 2026-11-28
 categories: [porady-vpn, mlodzi]
 keywords: [bezpieczne Wi‑Fi w kawiarni, czy publiczne Wi‑Fi jest bezpieczne, czy VPN jest bezpieczny, VPN co to jest, fałszywy hotspot, evil twin]
-cover_alt: "Grafika: tarcza z kłódką i napis Darmowe Wi‑Fi w kawiarni"
+cover_alt: "Grafika: granatowa tarcza z turkusowym znakiem i napis Darmowe Wi‑Fi w kawiarni"
 cta: wifi
 faq:
   - q: "Czy VPN jest bezpieczny?"

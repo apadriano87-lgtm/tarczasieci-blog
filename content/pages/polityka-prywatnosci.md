@@ -2,9 +2,9 @@
 title: Polityka prywatności
 seo_title: "Polityka prywatności"
 description: "Polityka prywatności serwisu tarczasieci.pl: jakie dane są przetwarzane, w jakim celu, jak długo i jakie prawa Ci przysługują (RODO)."
-updated: 2026-11-29
+updated: 2026-11-30
 ---
-*Ostatnia aktualizacja: 29 listopada 2026 r.*
+*Ostatnia aktualizacja: 30 listopada 2026 r.*
 
 ## 1. Administrator danych
 
@@ -12,7 +12,7 @@ Administratorem danych osobowych w związku z korzystaniem z serwisu **tarczasie
 
 ## 2. Jakie dane przetwarzamy
 
-**Przeglądanie strony.** Serwis jest stroną statyczną. Nie zakładamy kont, nie mamy formularzy, newslettera ani komentarzy. Serwer hostingowy (home.pl) może automatycznie zapisywać standardowe logi techniczne: adres IP, datę i godzinę wizyty, adres odwiedzonej strony i typ przeglądarki. Logi służą wyłącznie zapewnieniu bezpieczeństwa i poprawnego działania serwisu (prawnie uzasadniony interes – art. 6 ust. 1 lit. f RODO) i są przechowywane przez okres określony przez dostawcę hostingu.
+**Przeglądanie strony.** Serwis jest stroną statyczną. Nie zakładamy kont, nie mamy formularzy, newslettera ani komentarzy. Strona jest hostowana w usłudze GitHub Pages (GitHub, Inc.). Dostawca hostingu może automatycznie zapisywać standardowe logi techniczne: adres IP, datę i godzinę wizyty, adres odwiedzonej strony i typ przeglądarki. Logi służą wyłącznie zapewnieniu bezpieczeństwa i poprawnego działania serwisu (prawnie uzasadniony interes – art. 6 ust. 1 lit. f RODO) i są przechowywane przez okres określony przez dostawcę hostingu.
 
 **Kontakt e-mail.** Jeśli do nas napiszesz, przetwarzamy Twój adres e-mail i treść wiadomości, aby odpowiedzieć (art. 6 ust. 1 lit. f RODO). Korespondencję przechowujemy nie dłużej, niż jest to potrzebne do załatwienia sprawy, a następnie usuwamy ją, chyba że przepisy wymagają inaczej.
 
@@ -26,7 +26,7 @@ Sami nie ustawiamy plików cookies ani nie używamy narzędzi analitycznych czy 
 
 ## 5. Odbiorcy danych
 
-Dane mogą być powierzane dostawcy hostingu i poczty e-mail (home.pl) w zakresie niezbędnym do świadczenia usług. Nie sprzedajemy ani nie udostępniamy danych w celach marketingowych.
+Dane mogą być powierzane dostawcy hostingu strony (GitHub, Inc. – usługa GitHub Pages) oraz dostawcy poczty e-mail i domeny (home.pl) w zakresie niezbędnym do świadczenia usług. GitHub, Inc. ma siedzibę w USA; przekazanie danych odbywa się na podstawie mechanizmów przewidzianych w RODO (m.in. EU-U.S. Data Privacy Framework lub standardowych klauzul umownych). Nie sprzedajemy ani nie udostępniamy danych w celach marketingowych.
 
 ## 6. Twoje prawa
 

@@ -7,7 +7,7 @@ excerpt: "Znajomy pisze na Messengerze, że pilnie potrzebuje kodu BLIK. To jedn
 date: 2026-11-24
 categories: [oszustwa, mlodzi]
 keywords: [oszustwo na BLIK, kod BLIK oszustwo, oszustwo Messenger BLIK, przejęte konto Facebook, jak chronić się przed oszustwem BLIK]
-cover_alt: "Grafika: tarcza z kłódką i napis Oszustwo na BLIK"
+cover_alt: "Grafika: granatowa tarcza z turkusowym znakiem i napis Oszustwo na BLIK"
 faq:
   - q: "Czy można odzyskać pieniądze po podaniu kodu BLIK oszustowi?"
     a: "Czasem tak, ale liczy się czas. Natychmiast zadzwoń do banku i zgłoś transakcję, a potem złóż zawiadomienie na policji. Bank oceni sprawę według swoich procedur – nie ma gwarancji zwrotu, bo transakcję potwierdziłeś samodzielnie."
