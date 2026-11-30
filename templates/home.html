@@ -23,7 +23,7 @@
   </div>
 </section>
 
-{# ===== multicolumn (4 kolumny, okrągłe obrazki, kontener #ffe0e6) – kategorie ===== #}
+{# ===== multicolumn (4 kolumny, okrągłe obrazki, kontener miętowy) – kategorie ===== #}
 <div class="multicolumn color-background-1 gradient background-primary">
   <div class="page-width section-multicolumn-1-padding isolate scroll-trigger animate--slide-in" data-cascade>
     <div class="title-wrapper-with-link title-wrapper--self-padded-mobile title-wrapper--no-top-margin">
@@ -32,7 +32,7 @@
     <ul class="multicolumn-list contains-content-container grid grid--1-col-tablet-down grid--5-col-desktop ts-cats" role="list">
       {% for c in categories %}
       <li class="multicolumn-list__item grid__item center scroll-trigger animate--slide-in" data-cascade style="--animation-order: {{ loop.index }};">
-        <div style="background-color: #ffe0e6" class="multicolumn-card content-container">
+        <div class="multicolumn-card content-container ts-cat-card">
           <div class="multicolumn-card__image-wrapper multicolumn-card__image-wrapper--half-width multicolumn-card-spacing">
             <div class="media media--transparent media--circle">
               <img src="/img/ikona-{{ c.slug }}.png" width="240" height="240" alt="" loading="lazy" class="multicolumn-card__image">

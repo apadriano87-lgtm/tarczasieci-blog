@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Tarcza Sieci – paleta v2 (granat + morski/turkus + pomarańczowe CTA).
+   Nadpisuje schematy kolorów BleameX z theme-settings.css. Ładowany jako ostatni.
+   Kontrast WCAG: granat/białe 16.5:1, morski/białe 5.5:1, CTA #FF9F1C + granatowy tekst 8.1:1,
+   turkus na granacie 11.8:1, neutral #5B6B7F/białe 5.5:1.
+   ========================================================================== */
+:root{
+  --ts-navy:11,31,58; --ts-navy-2:22,56,102; --ts-teal:15,118,110; --ts-turq:94,240,224;
+  --ts-cta:255,159,28; --ts-cta-hover:240,140,0; --ts-light:242,251,250; --ts-mint:230,246,244; --ts-neutral:91,107,127;
+}
+:root,.color-background-1{
+  --color-background:255,255,255;--gradient-background:#ffffff;--color-foreground:var(--ts-navy);
+  --color-button:var(--ts-cta);--color-button-hover:var(--ts-cta-hover);--color-button-text:var(--ts-navy);
+  --color-secondary-button:255,255,255;--color-secondary-button-text:var(--ts-navy);--color-link:var(--ts-teal);
+  --color-badge-foreground:var(--ts-navy);--color-badge-background:255,255,255;--color-badge-border:var(--ts-navy)}
+.color-background-2{
+  --color-background:var(--ts-mint);--gradient-background:#e6f6f4;--color-foreground:var(--ts-navy);
+  --color-button:var(--ts-cta);--color-button-hover:var(--ts-cta-hover);--color-button-text:var(--ts-navy);
+  --color-secondary-button:var(--ts-mint);--color-secondary-button-text:var(--ts-navy);--color-link:var(--ts-teal);
+  --color-badge-foreground:var(--ts-navy);--color-badge-background:var(--ts-mint);--color-badge-border:var(--ts-navy)}
+.color-inverse{
+  --color-background:var(--ts-navy);--gradient-background:#0b1f3a;--color-foreground:255,255,255;
+  --color-button:var(--ts-cta);--color-button-hover:var(--ts-turq);--color-button-text:var(--ts-navy);
+  --color-secondary-button:var(--ts-navy);--color-secondary-button-text:255,255,255;--color-link:var(--ts-turq);
+  --color-badge-foreground:255,255,255;--color-badge-background:var(--ts-navy);--color-badge-border:255,255,255}
+.color-accent-1{
+  --color-background:var(--ts-navy);--gradient-background:#0b1f3a;--color-foreground:255,255,255;
+  --color-button:var(--ts-cta);--color-button-hover:var(--ts-turq);--color-button-text:var(--ts-navy);
+  --color-secondary-button:var(--ts-navy);--color-secondary-button-text:255,255,255;--color-link:var(--ts-turq);
+  --color-badge-foreground:var(--ts-navy);--color-badge-background:var(--ts-turq);--color-badge-border:var(--ts-turq)}
+.color-accent-2{
+  --color-background:var(--ts-teal);--gradient-background:#0f766e;--color-foreground:255,255,255;
+  --color-button:var(--ts-cta);--color-button-hover:var(--ts-turq);--color-button-text:var(--ts-navy);
+  --color-secondary-button:var(--ts-teal);--color-secondary-button-text:255,255,255;--color-link:var(--ts-turq);
+  --color-badge-foreground:255,255,255;--color-badge-background:var(--ts-teal);--color-badge-border:255,255,255}
+.color-scheme-9101598d-4fb3-4914-9f89-ef7b604a9ebf{
+  --color-background:var(--ts-light);--gradient-background:#f2fbfa;--color-foreground:var(--ts-navy);
+  --color-button:var(--ts-cta);--color-button-hover:var(--ts-cta-hover);--color-button-text:var(--ts-navy);
+  --color-secondary-button:var(--ts-light);--color-secondary-button-text:var(--ts-navy);--color-link:var(--ts-teal);
+  --color-badge-foreground:var(--ts-navy);--color-badge-background:var(--ts-light);--color-badge-border:var(--ts-navy)}
+.color-scheme-3e6ef6ad-6c0e-4a4c-bc15-52e34923f35c{
+  --color-foreground:var(--ts-navy);--color-button:var(--ts-cta);--color-button-hover:var(--ts-cta-hover);--color-button-text:var(--ts-navy)}
+/* body text: granat w 85% zamiast 75% czerni – czytelniej dla seniorów */
+body,.color-background-1,.color-background-2,.color-scheme-9101598d-4fb3-4914-9f89-ef7b604a9ebf{color:rgba(var(--color-foreground),.85)}
+.color-accent-1,.color-accent-2,.color-inverse{color:rgba(var(--color-foreground),.9)}
+/* elementy z twardo wpisanymi kolorami szablonu */
+.header-highlited-link{background:rgb(var(--ts-cta))}
+.header-highlited-link span,.header-highlited-link:hover span{color:rgb(var(--ts-navy))}
+.ts-cat-card{background-color:rgb(var(--ts-mint))!important}
+.announcement-bar-ticker p{color:rgb(var(--ts-navy))}
+.ts-ticker__dot p{color:rgb(var(--ts-teal))}
+.article-template__content a:not(.button){color:rgb(var(--ts-teal));text-underline-offset:.2em}
+.button--primary{font-weight:700}
+.button:focus-visible,.link:focus-visible{outline:3px solid rgb(var(--ts-turq));outline-offset:2px}
+.ts-rules .circlebox{border-color:rgb(var(--ts-turq))}
+.ts-cta a:not(.button),.ts-note a,.rte a:not(.button){color:rgb(var(--color-link))}
+.footer .rte a,.footer .copyright__content a{color:inherit}
