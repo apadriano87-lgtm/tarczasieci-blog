@@ -1,4 +1,4 @@
-"""Grafiki (logo A: różowa tarcza z checkiem) w palecie szablonu BleameX (róż #ff6d83, tło #ffe0e6, czarny tekst, Open Sans).
+"""Grafiki w palecie v2 (granat #0b1f3a, morski #0f766e, turkus #5ef0e0, CTA #ff9f1c; logo V1: tarcza z checkiem).
 Okładki wpisów 1200x630 (+ Open Graph) i okrągłe ikony kategorii."""
 import math
 import random
@@ -8,7 +8,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 FONT = str(Path(__file__).with_name("fonts") / "OpenSans-Variable.ttf")
 W, H = 1200, 630
-PINK, PINK_BG, BLACK, WHITE = "#ff6d83", "#ffe0e6", "#000000", "#ffffff"
+NAVY, NAVY2, TEAL, TURQ, CTA, MINT, BLACK, WHITE = "#0b1f3a", "#163866", "#0f766e", "#5ef0e0", "#ff9f1c", "#e6f6f4", "#0b1f3a", "#ffffff"
+PINK, PINK_BG = TEAL, MINT  # zgodność wsteczna (stare nazwy)
 ACCENTS = {}  # zgodność wsteczna – wszystkie kategorie w kolorze szablonu
 
 
@@ -47,14 +48,17 @@ def draw_lock(d, cx, cy, s, color, hole):
     d.rectangle([cx - s * 0.025, by + bh * 0.45, cx + s * 0.025, by + bh * 0.78], fill=hole)
 
 
-MARK = Path(__file__).with_name("brand") / "mark-A-1024.png"  # logo A (tarcza z checkiem)
+MARK = Path(__file__).with_name("brand") / "mark-v2-light-1024.png"  # logo V1: granatowa tarcza, turkusowy check
+MARK_DARK = MARK.with_name("mark-v2-dark-1024.png")  # wariant na ciemne tło
+MARK_WHITE = MARK.with_name("mark-v2-white-1024.png")
 _MARK_CACHE = {}
 
 
-def _mark(px):
-    if px not in _MARK_CACHE:
-        _MARK_CACHE[px] = Image.open(MARK).convert("RGBA").resize((px, px), Image.LANCZOS)
-    return _MARK_CACHE[px]
+def _mark(px, path=None):
+    path = path or MARK
+    if (px, path) not in _MARK_CACHE:
+        _MARK_CACHE[(px, path)] = Image.open(path).convert("RGBA").resize((px, px), Image.LANCZOS)
+    return _MARK_CACHE[(px, path)]
 
 
 def draw_shield(img, cx, cy, s):
@@ -86,42 +90,83 @@ def _wrap(draw, text, font, max_w):
     return lines + ([cur] if cur else [])
 
 
-def make_cover(title, label, out_base, accent=None, kind="post"):
+def _vgrad(w, h, top, bottom):
+    """pionowo-ukośny gradient (granat jaśniejszy w lewym górnym rogu)."""
+    a, b = _hex(top), _hex(bottom)
+    base = Image.new("RGBA", (w, h))
+    px = base.load()
+    for y in range(h):
+        for x in range(0, w, 4):
+            t = min(1, (x / w * 0.45 + y / h * 0.55))
+            c = tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3)) + (255,)
+            for k in range(4):
+                if x + k < w:
+                    px[x + k, y] = c
+    return base
+
+
+def _network(img, rnd, x0, x1, n=34, col=TURQ):
+    w, h = img.size
+    pts = [(rnd.uniform(x0, x1), rnd.uniform(0, h)) for _ in range(n)]
+    lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    for i, a in enumerate(pts):
+        for b in pts[i + 1:]:
+            dist = math.hypot(a[0] - b[0], a[1] - b[1])
+            if dist < 170:
+                d.line([a, b], fill=_hex(col, int(55 * (1 - dist / 170))), width=2)
+    for (x, y) in pts:
+        r = rnd.choice([3, 4, 5])
+        d.ellipse([x - r, y - r, x + r, y + r], fill=_hex(col, rnd.randrange(110, 220)))
+    x, y = pts[2]
+    d.ellipse([x - 7, y - 7, x + 7, y + 7], fill=_hex(CTA))
+    img.alpha_composite(lay)
+
+
+def make_cover(title, label, out_base, accent=None, kind="post", icon=None):
+    """Okładka 1200x630 (i Open Graph) w palecie v2: granatowe tło, turkusowa tarcza, biały tytuł."""
     out_base = Path(out_base)
     rnd = random.Random(title)
-    img = Image.new("RGBA", (W, H), _hex(PINK_BG))
-    d = ImageDraw.Draw(img)
-    # miękkie „bąble” jak w grafikach sklepu + kropki
-    for _ in range(7):
-        r = rnd.randrange(60, 220)
-        x, y = rnd.randrange(600, W + 100), rnd.randrange(-100, H + 100)
-        d.ellipse([x - r, y - r, x + r, y + r], fill=_hex(WHITE, rnd.randrange(60, 130)))
-    for _ in range(40):
-        x, y = rnd.randrange(640, W), rnd.randrange(0, H)
-        d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=_hex(PINK, 120))
-    d.rounded_rectangle([W - 470, 70, W - 70, H - 70], radius=200, fill=_hex(WHITE, 200))
-    draw_shield(img, W - 270, 290, 135)
+    img = _vgrad(W, H, NAVY2, NAVY)
+    _network(img, rnd, 760, W + 40)
+    # poświata + tarcza
+    glow = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse([W - 470, 85, W - 70, 485], fill=_hex(TURQ, 70))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(60)))
+    ring = ImageDraw.Draw(img)
+    for r, a in ((200, 55), (238, 26)):
+        ring.ellipse([W - 270 - r, 285 - r, W - 270 + r, 285 + r], outline=_hex(TURQ, a), width=3)
+    m = _mark(330, MARK_DARK)
+    img.alpha_composite(m, (W - 270 - 165, 285 - int(330 * 259 / 512)))
+    if icon:
+        ip = Path(__file__).with_name("static") / "img" / f"ikona-{icon}.png"
+        if ip.exists():
+            ic = Image.open(ip).convert("RGBA").resize((112, 112), Image.LANCZOS)
+            bd = ImageDraw.Draw(img)
+            bd.ellipse([W - 190 - 62, 400 - 62, W - 190 + 62, 400 + 62], fill=_hex(NAVY))
+            img.alpha_composite(ic, (W - 190 - 56, 400 - 56))
     d = ImageDraw.Draw(img)
     lab = (label or "").upper()
-    lf = _font(28, "Bold")
+    lf = _font(26, "Bold")
     tw = d.textlength(lab, font=lf)
-    d.rounded_rectangle([70, 70, 70 + tw + 48, 70 + 52], radius=26, fill=_hex(PINK))
-    d.text((94, 79), lab, font=lf, fill=_hex(WHITE))
-    size = 62 if kind == "post" else 74
+    d.rounded_rectangle([70, 66, 70 + tw + 48, 66 + 50], radius=25, fill=_hex(TURQ))
+    d.text((94, 75), lab, font=lf, fill=_hex(NAVY))
+    size = 60 if kind == "post" else 72
     while True:
         tf = _font(size, "ExtraBold")
-        lines = _wrap(d, title, tf, 620)
+        lines = _wrap(d, title, tf, 590)
         if len(lines) <= 4 or size <= 40:
             break
         size -= 4
-    y = 160 if len(lines) >= 4 else 190
+    y = 156 if len(lines) >= 4 else 184
     for ln in lines:
-        d.text((70, y), ln, font=tf, fill=_hex(BLACK))
+        d.text((70, y), ln, font=tf, fill=_hex(WHITE))
         y += int(size * 1.2)
+    d.rounded_rectangle([70, H - 104, 130, H - 98], radius=3, fill=_hex(CTA))
     bf = _font(28, "Bold")
-    d.text((70, H - 78), "tarczasieci.pl", font=bf, fill=_hex(PINK))
-    d.text((70 + d.textlength("tarczasieci.pl", font=bf) + 16, H - 78), "·  Bezpieczny internet",
-           font=_font(28, "Regular"), fill=_hex("#333333"))
+    d.text((70, H - 82), "tarczasieci.pl", font=bf, fill=_hex(TURQ))
+    d.text((70 + d.textlength("tarczasieci.pl", font=bf) + 16, H - 82), "·  Bezpieczny internet po polsku",
+           font=_font(28, "Regular"), fill=_hex("#c9d5e3"))
     rgb = img.convert("RGB")
     out_base.parent.mkdir(parents=True, exist_ok=True)
     rgb.save(out_base.with_suffix(".jpg"), quality=86, optimize=True, progressive=True)
@@ -134,8 +179,9 @@ def make_icon(kind, out_png, size=400):
     S = size * 2
     img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.ellipse([0, 0, S, S], fill=_hex(PINK))
-    c, w, lw = S / 2, _hex(WHITE), int(S * 0.045)
+    d.ellipse([0, 0, S, S], fill=_hex(NAVY))
+    d.ellipse([S * .04, S * .04, S * .96, S * .96], outline=_hex(TURQ, 70), width=int(S * .012))
+    c, w, lw = S / 2, _hex(TURQ), int(S * 0.05)
     if kind == "oszustwa":  # trójkąt ostrzegawczy
         d.polygon([(c, S * .22), (S * .8, S * .74), (S * .2, S * .74)], outline=w, width=lw)
         d.line([(c, S * .4), (c, S * .58)], fill=w, width=lw)
@@ -152,9 +198,9 @@ def make_icon(kind, out_png, size=400):
         d.polygon([(S * .32, S * .6), (S * .3, S * .76), (S * .46, S * .62)], fill=w)
         for i in range(3):
             x = S * (.36 + i * .14)
-            d.ellipse([x - S * .035, S * .41, x + S * .035, S * .48], fill=_hex(PINK))
+            d.ellipse([x - S * .035, S * .41, x + S * .035, S * .48], fill=_hex(NAVY))
     else:  # tarcza z checkiem (logo A)
-        m = Image.open(MARK.with_name("mark-A-white-1024.png")).convert("RGBA").resize((int(S * .74),) * 2, Image.LANCZOS)
+        m = Image.open(MARK_DARK).convert("RGBA").resize((int(S * .74),) * 2, Image.LANCZOS)
         img.alpha_composite(m, (int(c - S * .37), int(c - S * .37 * 261 / 256)))
     img.resize((size, size), Image.LANCZOS).save(out_png)
 
@@ -169,9 +215,7 @@ def make_logo(out_png, size=512):
 
 if __name__ == "__main__":
     here = Path(__file__).parent / "static" / "img"
-    make_logo(here / "logo-512.png", 512)
-    make_logo(here / "apple-touch-icon.png", 180)
-    make_logo(here / "favicon-32.png", 32)
+    # logo-512 / apple-touch-icon / favicon: generuje tarcza-logo/v2/gen_blog_assets.py
     for k in ["oszustwa", "phishing", "seniorzy", "mlodzi", "porady-vpn"]:
         make_icon(k, here / f"ikona-{k}.png", 240)
     make_cover("Oszustwo na BLIK: „Pożycz 500 zł, oddam jutro” – jak działa i jak się bronić", "Oszustwa", "/tmp/test-cover")
@@ -197,27 +241,9 @@ def make_wordmark(out_png, h=88):
 
 
 def make_hero(out_base, w=1300, h=1066):
-    """Grafika do sekcji hero-image (image-with-text) w palecie szablonu."""
-    rnd = random.Random("hero")
-    img = Image.new("RGBA", (w, h), _hex(PINK_BG))
-    d = ImageDraw.Draw(img)
-    for _ in range(10):
-        r = rnd.randrange(80, 260)
-        x, y = rnd.randrange(0, w), rnd.randrange(0, h)
-        d.ellipse([x - r, y - r, x + r, y + r], fill=_hex(WHITE, rnd.randrange(70, 150)))
-    for _ in range(70):
-        x, y = rnd.randrange(0, w), rnd.randrange(0, h)
-        d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=_hex(PINK, 130))
-    d.ellipse([w / 2 - 420, h / 2 - 420, w / 2 + 420, h / 2 + 420], fill=_hex(WHITE, 230))
-    draw_shield(img, w / 2, h / 2 + 10, 250)
-    d = ImageDraw.Draw(img)
-    for (x, y, t) in [(160, 210, "BLIK"), (930, 180, "SMS"), (120, 820, "Wi-Fi"), (960, 860, "PESEL")]:
-        f = _font(44, "Bold")
-        tw = d.textlength(t, font=f)
-        d.rounded_rectangle([x, y, x + tw + 56, y + 76], radius=38, fill=_hex(WHITE), outline=_hex(PINK), width=4)
-        d.text((x + 28, y + 12), t, font=f, fill=_hex(BLACK))
-    rgb = img.convert("RGB")
+    """Ilustracja hero (paleta v2) – gotowa grafika brand/hero-v2.png (źródło: tarcza-logo/v2/gen_blog_assets.py)."""
+    img = Image.open(Path(__file__).with_name("brand") / "hero-v2.png").convert("RGB").resize((w, h), Image.LANCZOS)
     out_base = Path(out_base)
     out_base.parent.mkdir(parents=True, exist_ok=True)
-    rgb.save(out_base.with_suffix(".webp"), quality=82, method=6)
-    rgb.resize((750, int(750 * h / w)), Image.LANCZOS).save(str(out_base) + "-750.webp", quality=82, method=6)
+    img.save(out_base.with_suffix(".webp"), quality=84, method=6)
+    img.resize((750, int(750 * h / w)), Image.LANCZOS).save(str(out_base) + "-750.webp", quality=82, method=6)

@@ -33,7 +33,7 @@ THEME_CSS = ["theme-settings.css", "base.css", "custom.css", "component-list-men
              "component-image-with-text.css", "section-multicolumn.css", "component-slider.css", "component-card.css",
              "component-article-card.css", "section-featured-blog.css", "section-main-blog.css",
              "section-blog-post.css", "collapsible-content.css", "component-accordion.css", "section-footer.css",
-             "component-list-social.css", "section-rich-text.css", "tarcza-sections.css", "tarcza.css"]
+             "component-list-social.css", "section-rich-text.css", "tarcza-sections.css", "tarcza.css", "tarcza-palette.css"]
 THEME_JS = ["constants.js", "pubsub.js", "global.js", "details-disclosure.js", "sticky-header.js", "animations.js",
             "tarcza.js"]
 
@@ -247,7 +247,7 @@ def main():
     # ---------- wpisy ----------
     for post in posts:
         make_cover(post["title"], post.get("cover_label") or post["cat"]["name"],
-                   OUT / "img" / "covers" / post["slug"])
+                   OUT / "img" / "covers" / post["slug"], icon=post["cat"]["slug"])
         related = [x for x in posts if x is not post and set(map(id, x["cats"])) & set(map(id, post["cats"]))]
         related += [x for x in posts if x is not post and x not in related]
         crumbs = [("Strona główna", "/"), ("Blog", "/blog/"), (post["cat"]["name"], post["cat"]["url"]),
