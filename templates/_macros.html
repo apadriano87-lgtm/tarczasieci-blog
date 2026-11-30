@@ -5,7 +5,7 @@
     <div class="card__inner color-background-2 gradient ratio" style="--ratio-percent: 52.5%;">
       <div class="article-card__image-wrapper card__media">
         <div class="article-card__image media media--hover-effect">
-          <img srcset="/img/covers/{{ p.slug }}-600.webp 600w, /img/covers/{{ p.slug }}.webp 1200w" src="/img/covers/{{ p.slug }}-600.webp" sizes="(min-width: 1300px) 600px, (min-width: 750px) calc((100vw - 130px) / 2), calc(100vw - 50px)" alt="{{ p.cover_alt or p.title }}" class="motion-reduce" {% if not eager %}loading="lazy" {% endif %}width="1200" height="630">
+          <img srcset="/img/covers/{{ p.slug }}-600.webp?v={{ asset_ver }} 600w, /img/covers/{{ p.slug }}.webp?v={{ asset_ver }} 1200w" src="/img/covers/{{ p.slug }}-600.webp?v={{ asset_ver }}" sizes="(min-width: 1300px) 600px, (min-width: 750px) calc((100vw - 130px) / 2), calc(100vw - 50px)" alt="{{ p.cover_alt or p.title }}" class="motion-reduce" {% if not eager %}loading="lazy" {% endif %}width="1200" height="630">
         </div>
       </div>
       <div class="card__content">
@@ -36,7 +36,7 @@
 {# Ramka CTA z linkiem partnerskim – w stylu sekcji rich-text / color-background-2 #}
 {% macro cta(kind) %}
 <aside class="ts-cta color-background-2 gradient content-container" aria-labelledby="cta-h">
-  <img src="/img/ikona-porady-vpn.png" width="96" height="96" alt="" class="ts-cta__icon" loading="lazy">
+  <img src="/img/ikona-porady-vpn.png?v={{ asset_ver }}" width="96" height="96" alt="" class="ts-cta__icon" loading="lazy">
   <div>
     <p class="caption-with-letter-spacing ts-cta__kicker">Dodatkowa warstwa ochrony</p>
     <h2 id="cta-h" class="h2">{% if kind == 'wifi' %}Korzystasz z publicznego Wi‑Fi? Włącz VPN.{% else %}Czujność to podstawa. Dobra ochrona w sieci pomaga dodatkowo.{% endif %}</h2>

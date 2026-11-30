@@ -3,7 +3,7 @@
    (wartości z templates/index.json, sections/header-group.json, footer-group.json)
    ========================================================================== */
 /* header.liquid (padding_top/bottom: 20, highlight) */
-.header-highlited-link{background:#ff6d83;padding:6px 22px;border-radius:3px}
+.header-highlited-link{background:#ff9f1c;padding:6px 22px;border-radius:3px}
 .header-highlited-link span{color:#fff;font-weight:bold}
 .header-highlited-link:hover span{color:#fff}
 header-drawer{justify-self:start;margin-left:-.9rem}

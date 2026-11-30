@@ -167,7 +167,7 @@ def main():
     (OUT / "js").mkdir(exist_ok=True)
     (OUT / "js" / "theme.js").write_text(js, encoding="utf-8")
     import hashlib
-    asset_ver = hashlib.md5((css + js).encode()).hexdigest()[:8]
+    asset_ver = hashlib.md5((css + js).encode() + b"".join(p.read_bytes() for p in sorted((ROOT / "brand").glob("*.png")))).hexdigest()[:8]
     icons = {p.stem: p.read_text(encoding="utf-8").strip() for p in (theme / "icons").glob("*.svg")}
     from markupsafe import Markup
     icon = lambda name: Markup(icons.get(name, ""))
@@ -201,7 +201,7 @@ def main():
         ctx["jsonld"] = json.dumps({"@context": "https://schema.org", "@graph": graph},
                                    ensure_ascii=False, indent=1).replace("</", "<\\/")
         ctx.setdefault("canonical", base + url_path)
-        ctx.setdefault("og_image", base + "/img/og-default.jpg")
+        ctx.setdefault("og_image", base + "/img/og-default.jpg?v=" + asset_ver)
         ctx.setdefault("current_url", url_path)
         ctx.setdefault("is_home", url_path == "/")
         for m in menu:
@@ -270,7 +270,7 @@ def main():
                 for f in post["faq"]]})
         write(post["url"], "post.html", title=f"{post['seo_title']} | {site['name']}",
               description=post["description"], post=post, related=related[:3], crumbs=crumbs,
-              og_image=base + post["og_image"], page_type="article", ld=ld)
+              og_image=base + post["og_image"] + "?v=" + asset_ver, page_type="article", ld=ld)
         sitemap.append((post["url"], post["updated"]))
 
     # ---------- strony statyczne ----------
