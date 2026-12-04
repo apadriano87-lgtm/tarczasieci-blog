@@ -5,8 +5,9 @@ slug: bezpieczne-wifi-w-kawiarni-vpn
 description: "Czy publiczne Wi‑Fi jest bezpieczne? Fałszywe hotspoty, podsłuch w sieci i fałszywe strony logowania. Sprawdź, czy VPN jest bezpieczny, kiedy pomaga i czego nie zrobi."
 excerpt: "Kawa, laptop i darmowe Wi‑Fi – wygodne, ale nie zawsze bezpieczne. Wyjaśniamy, jakie zagrożenia czyhają w publicznych sieciach i kiedy VPN naprawdę ma sens."
 date: 2026-11-28
+updated: 2026-12-04
 categories: [porady-vpn, mlodzi]
-keywords: [bezpieczne Wi‑Fi w kawiarni, czy publiczne Wi‑Fi jest bezpieczne, czy VPN jest bezpieczny, VPN co to jest, fałszywy hotspot, evil twin]
+keywords: [bezpieczne Wi‑Fi w kawiarni, czy publiczne Wi‑Fi jest bezpieczne, czy VPN jest bezpieczny, fałszywy hotspot, evil twin]
 cover_alt: "Grafika: granatowa tarcza z turkusowym znakiem i napis Darmowe Wi‑Fi w kawiarni"
 cta: wifi
 faq:
@@ -66,7 +67,7 @@ Jeśli Twój laptop ma włączone udostępnianie plików albo nieaktualny system
 
 ## Co to jest VPN i jak pomaga
 
-VPN (wirtualna sieć prywatna) tworzy **zaszyfrowany tunel** między Twoim urządzeniem a serwerem dostawcy VPN. Dla osób w tej samej kawiarnianej sieci – również dla właściciela fałszywego hotspotu – Twój ruch wygląda wtedy jak nieczytelny szum. Nie widzą, z jakimi stronami się łączysz, ani nie mogą łatwo podsunąć Ci podrobionych adresów.
+VPN (wirtualna sieć prywatna) tworzy **zaszyfrowany tunel** między Twoim urządzeniem a serwerem dostawcy VPN. Dla osób w tej samej kawiarnianej sieci – również dla właściciela fałszywego hotspotu – Twój ruch wygląda wtedy jak nieczytelny szum. Nie widzą, z jakimi stronami się łączysz, ani nie mogą łatwo podsunąć Ci podrobionych adresów. Prosto, na przykładzie listu w kopercie, wyjaśniamy to we wpisie [Jak działa VPN?](/blog/jak-dziala-vpn/).
 
 W praktyce VPN w publicznym Wi‑Fi:
 
